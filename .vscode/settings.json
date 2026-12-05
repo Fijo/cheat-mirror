@@ -31,5 +31,9 @@
         "markdown": true
     },
 
-    "telemetry.telemetryLevel": "off"
+    "telemetry.telemetryLevel": "off",
+    "cSpell.words": [
+        "buildx",
+        "elif"
+    ]
 }
