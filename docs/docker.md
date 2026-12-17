@@ -1,5 +1,17 @@
 # Docker
 
+## Start compose using a profile
+`docker compose --profile debug up -d`
+
+## Check running containers from compose
+`sudo docker compose ps`
+
+## Handy for updating a compose stack
+`sudo docker compose ps && sudo docker compose down && sudo docker compose pull && sudo docker compose up -d`
+
+## List compose stacks
+`docker compose ls`
+
 ## Starting a shell in the Docker Alpine container
 ```sh
 docker run -it --rm alpine /bin/ash
@@ -37,3 +49,11 @@ docker images --format "{{.Repository}}:{{.Tag}}" | grep -v "<none>" | while rea
   fi
 done
 ```
+
+## List IP subnets of docker networks
+
+`sudo docker network inspect $(sudo docker network ls -q) -f '{{.Name}} -> {{range .IPAM.Config}}{{.Subnet}} {{end}}'`
+`podman network ls --format '{{.Name}} -> {{range .Subnets}}{{.Subnet}} {{end}}'`
+
+## Check docker deamon settings
+`sudo cat /etc/docker/daemon.json`
